@@ -9,13 +9,13 @@ class FormRepositoryImpl implements FormRepository {
 
   @override
   Future<void> submitForm(FormModel form) async {
-    await _firestore.collection('forms').doc(form.id).set(form.toJson());
+    await _firestore.collection('records').doc(form.id).set(form.toJson());
   }
 
   @override
   Stream<List<FormModel>> getForms() {
     return _firestore
-        .collection('forms')
+        .collection('records')
         .orderBy('timestamp', descending: true)
         .snapshots()
         .map((snapshot) {

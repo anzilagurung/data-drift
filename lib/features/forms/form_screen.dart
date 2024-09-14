@@ -1,10 +1,7 @@
-import 'dart:developer';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:data_drift/core/presentation/widgets/app_snackbar.dart';
 import 'package:data_drift/features/forms/form_model.dart';
-import 'package:data_drift/features/records/records_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
@@ -62,7 +59,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
     } else {
       try {
         await FirebaseFirestore.instance
-            .collection('forms')
+            .collection('records')
             .doc(formId)
             .set(formData.toJson());
 
@@ -99,7 +96,7 @@ class _FormScreenState extends ConsumerState<FormScreen>
 
         // Sync the form with Firestore
         await FirebaseFirestore.instance
-            .collection('forms')
+            .collection('records')
             .doc(form.id)
             .set(form.toJson());
 
@@ -123,27 +120,6 @@ class _FormScreenState extends ConsumerState<FormScreen>
           context: context, message: 'Form Synced Successfully');
     }
   }
-
-  // Future<void> _syncWithFirestore() async {
-  //   final formBox = Hive.box<FormModel>('formsBox');
-  //   final unsyncedForms = formBox.values.where((form) => !form.synced).toList();
-
-  //   for (final form in unsyncedForms) {
-  //     try {
-  //       await FirebaseFirestore.instance
-  //           .collection('forms')
-  //           .doc(form.id)
-  //           .set(form.toJson());
-  //       form.synced = true;
-  //       await formBox.put(form.id, form);
-  //       AppSnackbar.showSuccess(context: context, message: 'Form Synced');
-  //       log(form.id, name: "Form Synced Form ID");
-  //     } catch (e) {
-  //       AppSnackbar.showError(context: context, message: 'Failed to sync: $e');
-  //       log(e.toString(), name: "Form Error");
-  //     }
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -172,17 +148,6 @@ class _FormScreenState extends ConsumerState<FormScreen>
               onPressed: _submitForm,
               child: const Text('Submit'),
             ),
-            const SizedBox(height: 40),
-            InkWell(
-              child: const Text("Go to Records"),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const RecordsScreen()),
-                );
-              },
-            )
           ],
         ),
       ),
