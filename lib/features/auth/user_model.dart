@@ -3,7 +3,7 @@ class UserModel {
   final String fullName;
   final String address;
   final String mobileNumber;
-  final String department;
+  final List<String> department;
   final String role;
 
   UserModel({
@@ -21,7 +21,7 @@ class UserModel {
       fullName: data['full_name'] ?? '',
       address: data['address'] ?? '',
       mobileNumber: data['mobile_number'] ?? '',
-      department: data['department'] ?? '',
+      department: List<String>.from(data['department'] ?? []),
       role: data['role'] ?? '',
     );
   }

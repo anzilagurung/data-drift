@@ -1,3 +1,4 @@
+import 'package:data_drift/core/presentation/widgets/app_snackbar.dart';
 import 'package:data_drift/features/auth/auth_failure.dart';
 import 'package:data_drift/features/auth/auth_repository.dart';
 import 'package:data_drift/features/auth/login_screen.dart';
@@ -48,6 +49,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
           },
           (user) {
             state = AuthState.success(user);
+
             print('User successfully signed in: $user');
             return user;
           },
@@ -61,6 +63,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
     Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
       return LoginScreen();
     }));
+    AppSnackbar.showSuccess(
+        context: context, message: "Logged out successfully!");
   }
 
   Future<void> signOut() async {
