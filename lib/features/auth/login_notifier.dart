@@ -1,5 +1,5 @@
+import 'package:data_drift/dashboard_screen.dart';
 import 'package:data_drift/features/auth/auth_failure.dart';
-import 'package:data_drift/features/records/records_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -39,7 +39,7 @@ class LoginNotifier extends StateNotifier<LoginState> {
 
     if (user != null) {
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) {
-        return RecordsScreen();
+        return DashboardScreen();
       }));
 
       resetState();

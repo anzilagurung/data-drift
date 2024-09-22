@@ -86,15 +86,15 @@ class _SubmissionsScreenState extends State<SubmissionsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Form: $formTitle',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          formTitle,
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         if (instructions.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 5.0, bottom: 10.0),
             child: Text(
-              'Instructions: $instructions',
-              style: TextStyle(fontSize: 14, fontStyle: FontStyle.italic),
+              'Instructions:\n$instructions',
+              style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic),
             ),
           ),
         SingleChildScrollView(
@@ -104,19 +104,20 @@ class _SubmissionsScreenState extends State<SubmissionsScreen> {
               DataColumn(
                 label: Text(
                   'S.N.',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
               ),
               ...formFields.map((field) => DataColumn(
                     label: Text(
                       field,
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                   )),
               DataColumn(
                 label: Text(
                   'Timestamp',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
               ),
             ],
@@ -126,20 +127,24 @@ class _SubmissionsScreenState extends State<SubmissionsScreen> {
 
               return DataRow(
                 cells: [
-                  DataCell(Text((index + 1).toString())),
+                  DataCell(Text((index + 1).toString(),
+                      style: TextStyle(fontSize: 18))),
                   ...formFields.map((field) {
                     var value = formData[field];
                     if (value is Timestamp) {
                       return DataCell(Text(
-                          DateFormatterUtils.formatDateFromTimestamp(value)));
+                          DateFormatterUtils.formatDateFromTimestamp(value),
+                          style: TextStyle(fontSize: 18)));
                     }
 
                     return DataCell(
-                      Text(value?.toString() ?? ''),
+                      Text(value?.toString() ?? '',
+                          style: TextStyle(fontSize: 18)),
                     );
                   }).toList(),
                   DataCell(Text(
-                      DateFormatterUtils.formatTimestamp(submissionTimestamp))),
+                      DateFormatterUtils.formatTimestamp(submissionTimestamp),
+                      style: TextStyle(fontSize: 18))),
                 ],
               );
             }),
@@ -153,13 +158,10 @@ class _SubmissionsScreenState extends State<SubmissionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Submissions'),
-      ),
       body: submissionsByDepartment.isEmpty
           ? Center(child: CircularProgressIndicator())
           : Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.symmetric(vertical: 20),
               child: ListView(
                 children: submissionsByDepartment.entries.map((deptEntry) {
                   String deptName = deptEntry.key;
@@ -167,9 +169,8 @@ class _SubmissionsScreenState extends State<SubmissionsScreen> {
                       deptEntry.value;
 
                   return Card(
-                    margin: EdgeInsets.symmetric(vertical: 10),
                     child: Padding(
-                      padding: const EdgeInsets.all(10.0),
+                      padding: const EdgeInsets.all(20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -178,7 +179,7 @@ class _SubmissionsScreenState extends State<SubmissionsScreen> {
                             style: TextStyle(
                                 fontSize: 18, fontWeight: FontWeight.bold),
                           ),
-                          SizedBox(height: 10),
+                          SizedBox(height: 20),
                           Column(
                             children: forms.entries.map((formEntry) {
                               String formTitle = formEntry.key;

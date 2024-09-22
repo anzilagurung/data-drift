@@ -45,10 +45,10 @@ packages:
     dependency: "direct main"
     description:
       name: auto_route
-      sha256: "35e5c7f8de56ec07c40fca4c953cb7d1d113e26d50bd876a4130a9b874923f27"
+      sha256: "9a2579b115cc42eb3c787c86deae2ffc4128dc6f1af976580e7f8e4bb7f803c6"
       url: "https://pub.dev"
     source: hosted
-    version: "7.8.1"
+    version: "6.4.0"
   boolean_selector:
     dependency: transitive
     description:

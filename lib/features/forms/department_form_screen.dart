@@ -49,9 +49,6 @@ class _DepartmentFormsScreenState extends State<DepartmentFormsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Department Forms'),
-      ),
       body: departmentForms.isEmpty
           ? Center(child: CircularProgressIndicator())
           : Padding(
@@ -94,12 +91,16 @@ class _DepartmentFormsScreenState extends State<DepartmentFormsScreen> {
                                   children: [
                                     Text(
                                       '• ',
-                                      style: TextStyle(fontSize: 16),
+                                      style: TextStyle(fontSize: 30),
                                     ),
                                     Expanded(
                                       child: Text(
                                         formTitle,
-                                        style: TextStyle(fontSize: 16),
+                                        style: TextStyle(
+                                            fontSize: 18,
+                                            color: Colors.blue,
+                                            decoration:
+                                                TextDecoration.underline),
                                       ),
                                     ),
                                   ],
